@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: RestAPI
+  datasource:
+    url: "jdbc:postgresql://localhost:5432/G140"
+    username: "postgres"
+    password: "asset123"
+  jpa:
+    hibernate:
+      ddl-auto: update
