@@ -1,15 +1,17 @@
 package kz.Asset.RestAPI.service;
 
+import kz.Asset.RestAPI.dto.AddTyreDto;
+import kz.Asset.RestAPI.dto.GetTyreDto;
+import kz.Asset.RestAPI.dto.UpdateTyreDto;
 import kz.Asset.RestAPI.entity.Tyre;
-import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 public interface TyreService {
-    public List<Tyre> getAllTyres();
-    public Tyre getTyre(Long id);
-    public Tyre addTyre(Tyre tyre);
+    public List<GetTyreDto> getAllTyres();
+    public GetTyreDto getTyre(Long id);
+    public AddTyreDto addTyre(AddTyreDto addTyreDto);
     public void deleteTyre(Long id);
-    public Tyre updateTyre(Long id,Tyre tyre);
+    public UpdateTyreDto updateTyre(Long id, UpdateTyreDto updateTyreDto);
 
 }

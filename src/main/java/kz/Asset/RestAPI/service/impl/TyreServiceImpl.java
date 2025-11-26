@@ -1,6 +1,10 @@
 package kz.Asset.RestAPI.service.impl;
 
+import kz.Asset.RestAPI.dto.AddTyreDto;
+import kz.Asset.RestAPI.dto.GetTyreDto;
+import kz.Asset.RestAPI.dto.UpdateTyreDto;
 import kz.Asset.RestAPI.entity.Tyre;
+import kz.Asset.RestAPI.mapper.TyreMapper;
 import kz.Asset.RestAPI.repository.TyreRepository;
 import kz.Asset.RestAPI.service.TyreService;
 import lombok.RequiredArgsConstructor;
@@ -12,24 +16,25 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TyreServiceImpl implements TyreService {
     private final TyreRepository tyreRepository;
-    public List<Tyre> getAllTyres(){
-        return tyreRepository.findAll();
+    private final TyreMapper tyreMapper;
+    public List<GetTyreDto> getAllTyres(){
+        return tyreMapper.tyreToGetTyreDtoList(tyreRepository.findAll());
     }
-    public Tyre getTyre(Long id){
-        return tyreRepository.findById(id).get();
+    public GetTyreDto getTyre(Long id){
+        return tyreMapper.tyreToGetTyreDto(tyreRepository.findById(id).get());
     }
-    public Tyre addTyre(Tyre tyre){
-        return tyreRepository.save(tyre);
+    public AddTyreDto addTyre(AddTyreDto addTyreDto){
+        return tyreMapper.tyreToAddTyreDto(tyreRepository.save(tyreMapper.addTyreDtoToTyre(addTyreDto)));
     }
     public void deleteTyre(Long id){
         tyreRepository.deleteById(id);
     }
-    public Tyre updateTyre(Long id,Tyre tyre){
+    public UpdateTyreDto updateTyre(Long id, UpdateTyreDto updateTyreDto){
         Tyre toUpdate = tyreRepository.findById(id).get();
-        toUpdate.setName(tyre.getName());
-        toUpdate.setManufacturer(tyre.getManufacturer());
-        toUpdate.setPrice(tyre.getPrice());
-        toUpdate.setPrice(tyre.getPrice());
-        return tyreRepository.save(toUpdate);
+        toUpdate.setName(updateTyreDto.getTyreName());
+        toUpdate.setManufacturer(updateTyreDto.getManufacturer());
+        toUpdate.setPrice(updateTyreDto.getPrice());
+        toUpdate.setPrice(updateTyreDto.getPrice());
+        return tyreMapper.tyreToUpdateTyreDto(tyreRepository.save(toUpdate));
     }
 }
