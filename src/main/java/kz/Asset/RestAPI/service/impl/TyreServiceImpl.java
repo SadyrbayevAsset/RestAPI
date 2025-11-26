@@ -34,7 +34,7 @@ public class TyreServiceImpl implements TyreService {
         toUpdate.setName(updateTyreDto.getTyreName());
         toUpdate.setManufacturer(updateTyreDto.getManufacturer());
         toUpdate.setPrice(updateTyreDto.getPrice());
-        toUpdate.setPrice(updateTyreDto.getPrice());
+        toUpdate.setProfile(updateTyreDto.getTyreProfile());
         return tyreMapper.tyreToUpdateTyreDto(tyreRepository.save(toUpdate));
     }
 }
